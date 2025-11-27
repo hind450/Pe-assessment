@@ -1,0 +1,136 @@
+HTML<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The PE Classroom - OCR GCSE PE Revision Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; font-family: Arial, sans-serif; }
+    .header { background: #003087; color: white; padding: 20px; text-align: center; }
+    .checklist-table th { background: #003087; color: white; }
+    .status-cell { width: 60px; text-align: center; font-size: 1.5rem; }
+    .green { background: #d4edda; }
+    .amber { background: #fff3cd; }
+    .red { background: #f8d7da; }
+    .pink { background: #f8d7da; } /* Pink for not tested */
+    .tab-content { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>The PE Classroom</h1>
+  <h3>OCR GCSE Physical Education – Revision Checklist (Paper 1)</h3>
+</div>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5>Upload Student Script</h5>
+          <form id="uploadForm">
+            <div class="mb-3">
+              <label>Student Name</label>
+              <input type="text" class="form-control" id="studentName" value="C. Smith" required>
+            </div>
+            <div class="mb-3">
+              <label>Student Script (PDF)</label>
+              <input type="file" class="form-control" id="script" accept=".pdf" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Generate Report</button>
+          </form>
+          <div id="loading" class="mt-3 text-center" style="display:none;">
+            <div class="spinner-border"></div><br>Processing...
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div id="result" style="display:none;">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#checklist">Revision Checklist</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#breakdown">Question Breakdown</a></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="checklist">
+            <table class="table table-bordered checklist-table">
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>Content</th>
+                  <th class="status-cell">😊</th>
+                  <th class="status-cell">😐</th>
+                  <th class="status-cell">😞</th>
+                </tr>
+              </thead>
+              <tbody id="checklistBody"></tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="breakdown">
+            <table class="table table-striped">
+              <thead>
+                <tr><th>Q</th><th>Question</th><th>Response</th><th>Marks</th><th>AO</th><th>Feedback</th></tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <button onclick="window.print()" class="btn btn-success mt-3">Download PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Starter data (replace with AI logic later)
+const checklist = [
+  {topic: "The Skeletal System", content: "Location of bones", status: "pink", face: "😐"},
+  {topic: "The Skeletal System", content: "Functions of the skeleton", status: "pink", face: "😐"},
+  {topic: "The Skeletal System", content: "Types of synovial joint", status: "green", face: "😊"},
+  // Add all rows from your PRD/OCR checklist here (full list in previous responses)
+];
+
+const questions = [
+  {q: "1", question: "Name a suitable test for strength", response: "Hand grip dynamometer", marks: "1/1", ao: "AO1", feedback: "Correct"},
+  {q: "5", question: "Two measures to minimise injury", response: "Drink water; Good meal", marks: "0/2", ao: "AO2", feedback: "Incorrect – Use PPE/footwear"},
+  // Add all questions from student script/mark scheme
+];
+
+document.getElementById("uploadForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("loading").style.display = "block";
+  document.getElementById("result").style.display = "block";
+
+  // Simulate upload/processing (add OCR + Grok API here later)
+  setTimeout(() => {
+    let checklistHtml = "";
+    checklist.forEach(item => {
+      checklistHtml += `<tr class="${item.status}">
+        <td>${item.topic}</td>
+        <td>${item.content}</td>
+        <td class="status-cell">${item.status === "green" ? item.face : ""}</td>
+        <td class="status-cell">${item.status === "amber" ? item.face : ""}</td>
+        <td class="status-cell">${item.status === "red" ? item.face : ""}</td>
+      </tr>`;
+    });
+    document.getElementById("checklistBody").innerHTML = checklistHtml;
+
+    let breakdownHtml = "";
+    questions.forEach(q => {
+      const color = q.marks.includes('/1') ? 'green' : q.marks.includes('0') ? 'red' : 'amber';
+      breakdownHtml += `<tr class="${color}">
+        <td>${q.q}</td><td>${q.question}</td><td>${q.response}</td><td>${q.marks}</td><td>${q.ao}</td><td>${q.feedback}</td>
+      </tr>`;
+    });
+    document.getElementById("breakdownBody").innerHTML = breakdownHtml;
+
+    document.getElementById("loading").style.display = "none";
+  }, 2000);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
